@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <!--Estilo-->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg,
+                    #f5f0e6,
+                    #e8dcc6,
+                    #d8c3a5,
+                    #f5f0e6);
+            background-size: 400% 400%;
+            animation: moverFundo 12s ease infinite;
+        }
+
+        @keyframes moverFundo {
+            0% {
+                background-position: 0% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        form {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background-color: #faf6f0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        caption,
+        h1 {
+            grid-column: 1 / 4;
+            text-align: center;
+            color: #7a5c43;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        fieldset {
+            border: 1px solid #cdbfae;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #f3ece2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        fieldset:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        legend {
+            color: #7a5c43;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        label {
+            color: #5f4a38;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cdbfae;
+            border-radius: 8px;
+            background-color: #fffdf9;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+
+            border-color: #b08968;
+            box-shadow: 0 0 5px rgba(176, 137, 104, 0.4);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .opcoes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .opcoes label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .opcoes input {
+            width: auto;
+        }
+
+        .botao {
+            grid-column: 1 / 4;
+            background-color: #b08968;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background-color: #8f6a4f;
+            transform: scale(1.02);
+        }
+
+        @media(max-width:900px) {
+            form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            h1,
+            caption,
+            .botao {
+                grid-column: 1 / 3;
+            }
+        }
+
+        @media(max-width:600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+            h1,
+            caption,
+            .botao {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+<!--Corpo--->
+
+<body>
+    <form>
+        <h1>Formulário de Cadastro</h1>
+        <fieldset>
+            <legend>Nome</legend>
+            <input type="text" placeholder="Digite seu nome" required>
+        </fieldset>
+        <fieldset>
+            <legend>E-mail</legend>
+            <input type="email" placeholder="email@exemplo.com" required>
+        </fieldset>
+        <fieldset>
+            <legend>Senha</legend>
+            <input type="password" placeholder="Digite sua senha" required>
+        </fieldset>
+        <fieldset>
+            <legend>Data de Nascimento</legend>
+            <input type="date">
+        </fieldset>
+        <fieldset>
+            <legend>Curso</legend>
+            <select>
+                <option>Selecione</option>
+                <option>Informática</option>
+                <option>Administração</option>
+                <option>Contabilidade</option>
+                <option>Marketing</option>
+            </select>
+        </fieldset>
+        <fieldset>
+            <legend>Sexo</legend>
+            <div class="opcoes">
+                <label>
+                    <input type="radio" name="sexo">
+                    Masculino
+                </label>
+                <label>
+                    <input type="radio" name="sexo">
+                    Feminino
+                </label>
+                <label>
+                    <input type="radio" name="sexo">
+                    Outro
+                </label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Interesses</legend>
+            <div class="opcoes">
+                <label>
+                    <input type="checkbox">
+                    Tecnologia
+                </label>
+                <label>
+                    <input type="checkbox">
+                    Jogos
+                </label>
+                <label>
+                    <input type="checkbox">
+                    Música
+                </label>
+                <label>
+                    <input type="checkbox">
+                    Esportes
+                </label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Comentários</legend>
+            <textarea placeholder="Digite seus comentários"></textarea>
+        </fieldset>
+        <fieldset>
+            <legend>Upload de Foto</legend>
+            <input type="file">
+        </fieldset>
+        <input type="submit" value="Enviar Formulário" class="botao">
+    </form>
+</body>
+
+</html>
